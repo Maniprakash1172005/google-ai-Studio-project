@@ -1,7 +1,17 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Strictly adhering to the requirement to use process.env.API_KEY exclusively
+const getApiKey = () => {
+  try {
+    return process.env.API_KEY || '';
+  } catch (e) {
+    console.warn("API Key not found in process.env");
+    return '';
+  }
+};
+
+const ai = new GoogleGenAI({ apiKey: getApiKey() });
 
 export async function polishText(text: string, context: 'summary' | 'experience' | 'project'): Promise<string> {
   const promptMap = {
